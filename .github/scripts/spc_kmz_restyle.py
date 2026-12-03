@@ -16,6 +16,7 @@ copies current. Only Python's standard library is used.
 """
 import io
 import os
+import re
 import sys
 import zipfile
 import urllib.request
@@ -90,6 +91,7 @@ def restyle(kml_bytes, product):
 
         if name:
             ET.SubElement(pm, k("name")).text = name
+        ET.SubElement(pm, k("visibility")).text = "1"  # MAX: keep the layer ticked
 
         stroke = kml_color(data.get("stroke", ""), 1.0)
         fill = kml_color(data.get("fill", ""), FILL_OPACITY)
@@ -125,8 +127,9 @@ def restyle(kml_bytes, product):
     ET.SubElement(doc, k("name")).text = "SPC %s %s Outlook" % (day, kind)
     ET.SubElement(doc, k("description")).text = "Issued %s - valid %s to %s" % (
         fmt_time(issue), fmt_time(valid), fmt_time(expire))
-    # name/description must come before the placemarks
-    for el in (doc.find("k:description", NS), doc.find("k:name", NS)):
+    ET.SubElement(doc, k("visibility")).text = "1"
+    # name, visibility, description must come before the placemarks
+    for el in (doc.find("k:description", NS), doc.find("k:visibility", NS), doc.find("k:name", NS)):
         doc.remove(el)
         doc.insert(0, el)
     for _, _, pm in sorted(styled, key=lambda x: (x[0], x[1])):
@@ -154,14 +157,15 @@ def main():
             if b"<Style" in kml or b'<Data name="fill">' not in kml:
                 # Not SPC's unstyled format: their file already carries its
                 # own colors (their older format, back since the 2130Z 3 Dec
-                # issuance), or has no areas at all. Pass it through untouched.
-                tmp = os.path.join(out_dir, product + ".kmz.tmp")
-                with open(tmp, "wb") as f:
-                    f.write(raw)
-                os.replace(tmp, os.path.join(out_dir, product + ".kmz"))
-                ok += 1
-                continue
-            new_kml, issue = restyle(kml, product)
+                # issuance), or has no areas at all. Keep SPC's content, but
+                # SPC marks its folder and areas hidden (<visibility>0), which
+                # makes MAX untick the layer on every update - switch them on.
+                new_kml = kml.replace(b"<visibility>0</visibility>",
+                                      b"<visibility>1</visibility>")
+                m = re.search(rb'name="ISSUE">(?:<value>)?(\d{12})', kml)
+                issue = m.group(1).decode() if m else None
+            else:
+                new_kml, issue = restyle(kml, product)
             # Stamp the zip entry with SPC's issue time so an unchanged
             # outlook produces a byte-identical file (no needless updates).
             try:
