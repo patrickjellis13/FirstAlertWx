@@ -23,10 +23,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 
 BASE = "https://www.spc.noaa.gov/products/outlook/"
-FILES = [
-    "day1otlk_cat", "day1otlk_torn", "day1otlk_wind", "day1otlk_hail",
-    "day2otlk_cat", "day2otlk_torn", "day2otlk_wind", "day2otlk_hail",
-    "day3otlk_cat", "day3otlk_prob",
+FILES = [  # Days 4-8 only
     "day4otlk_prob", "day5otlk_prob", "day6otlk_prob", "day7otlk_prob", "day8otlk_prob",
 ]
 
@@ -40,7 +37,7 @@ ET.register_namespace("", KML_NS)
 
 PRODUCT_NAMES = {
     "cat": "Categorical", "torn": "Tornado", "wind": "Wind",
-    "hail": "Hail", "prob": "Probabilistic",
+    "hail": "Hail", "prob": "Severe",
 }
 
 

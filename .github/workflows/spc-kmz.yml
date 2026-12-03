@@ -1,6 +1,6 @@
 name: Update SPC KMZ
 
-# Re-colors SPC's outlook KMZs (which now ship without styles) and
+# Re-colors the SPC Day 4-8 outlook KMZs (which now ship without styles) and
 # publishes them to GitHub Pages under /spc-kmz/ for WSI MAX.
 on:
   schedule:

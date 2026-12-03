@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
 <NetworkLink>
-  <name>SPC Day 2 Categorical</name>
+  <name>SPC Day 8 Severe Outlook</name>
   <visibility>1</visibility>
   <flyToView>0</flyToView>
   <Link>
-    <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day2otlk_cat.kmz</href>
+    <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day8otlk_prob.kmz</href>
     <refreshMode>onInterval</refreshMode>
     <refreshInterval>300</refreshInterval>
   </Link>
