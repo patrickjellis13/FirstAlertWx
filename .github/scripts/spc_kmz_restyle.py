@@ -147,9 +147,21 @@ def main():
     ok = 0
     for product in FILES:
         try:
-            src = zipfile.ZipFile(io.BytesIO(fetch(BASE + product + ".kmz")))
+            raw = fetch(BASE + product + ".kmz")
+            src = zipfile.ZipFile(io.BytesIO(raw))
             kml_name = next(n for n in src.namelist() if n.lower().endswith(".kml"))
-            new_kml, issue = restyle(src.read(kml_name), product)
+            kml = src.read(kml_name)
+            if b"<Style" in kml or b'<Data name="fill">' not in kml:
+                # Not SPC's unstyled format: their file already carries its
+                # own colors (their older format, back since the 2130Z 3 Dec
+                # issuance), or has no areas at all. Pass it through untouched.
+                tmp = os.path.join(out_dir, product + ".kmz.tmp")
+                with open(tmp, "wb") as f:
+                    f.write(raw)
+                os.replace(tmp, os.path.join(out_dir, product + ".kmz"))
+                ok += 1
+                continue
+            new_kml, issue = restyle(kml, product)
             # Stamp the zip entry with SPC's issue time so an unchanged
             # outlook produces a byte-identical file (no needless updates).
             try:

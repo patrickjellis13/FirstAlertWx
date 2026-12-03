@@ -4,7 +4,7 @@ name: Update SPC KMZ
 # publishes them to GitHub Pages under /spc-kmz/ for WSI MAX.
 on:
   schedule:
-    - cron: "4,14,24,34,44,54 * * * *"
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
 
 permissions:
