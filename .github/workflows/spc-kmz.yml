@@ -1,0 +1,46 @@
+name: Update SPC KMZ
+
+# Re-colors SPC's outlook KMZs (which now ship without styles) and
+# publishes them to GitHub Pages under /spc-kmz/ for WSI MAX.
+on:
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: spc-kmz
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Re-color SPC outlooks
+        run: python3 .github/scripts/spc_kmz_restyle.py spc-kmz
+
+      - name: Commit if SPC issued something new
+        id: commit
+        run: |
+          git add spc-kmz
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "SPC outlook update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild the Pages site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

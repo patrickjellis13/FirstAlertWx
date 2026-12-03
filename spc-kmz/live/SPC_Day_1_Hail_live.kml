@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<NetworkLink>
+  <name>SPC Day 1 Hail</name>
+  <visibility>1</visibility>
+  <flyToView>0</flyToView>
+  <Link>
+    <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day1otlk_hail.kmz</href>
+    <refreshMode>onInterval</refreshMode>
+    <refreshInterval>300</refreshInterval>
+  </Link>
+</NetworkLink>
+</kml>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>SPC Outlooks Day 1-8 (auto-update)</name>
+  <Folder>
+    <name>Day 1</name>
+    <NetworkLink>
+      <name>SPC Day 1 Categorical</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day1otlk_cat.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 1 Tornado</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day1otlk_torn.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 1 Wind</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day1otlk_wind.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 1 Hail</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day1otlk_hail.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 2</name>
+    <NetworkLink>
+      <name>SPC Day 2 Categorical</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day2otlk_cat.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 2 Tornado</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day2otlk_torn.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 2 Wind</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day2otlk_wind.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 2 Hail</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day2otlk_hail.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 3</name>
+    <NetworkLink>
+      <name>SPC Day 3 Categorical</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day3otlk_cat.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+    <NetworkLink>
+      <name>SPC Day 3 Probabilistic</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day3otlk_prob.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 4</name>
+    <NetworkLink>
+      <name>SPC Day 4 Probabilistic</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day4otlk_prob.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 5</name>
+    <NetworkLink>
+      <name>SPC Day 5 Probabilistic</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day5otlk_prob.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 6</name>
+    <NetworkLink>
+      <name>SPC Day 6 Probabilistic</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day6otlk_prob.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 7</name>
+    <NetworkLink>
+      <name>SPC Day 7 Probabilistic</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day7otlk_prob.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+  <Folder>
+    <name>Day 8</name>
+    <NetworkLink>
+      <name>SPC Day 8 Probabilistic</name>
+      <visibility>1</visibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>https://patrickjellis13.github.io/FirstAlertWx/spc-kmz/day8otlk_prob.kmz</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>300</refreshInterval>
+      </Link>
+    </NetworkLink>
+  </Folder>
+</Document>
+</kml>
